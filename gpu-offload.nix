@@ -166,13 +166,24 @@ in
     # months later, same 595.71.05, same strncpy failure, now against 7.3.1 headers.
     # Re-verified the existing 595.91.07 pin below builds clean (kernel module +
     # userspace) against 7.3.1 too — no version/hash change needed this round.
+    # 2026-12-09: system base moved to nixos-unstable (configuration.nix now sets
+    # nixpkgs.pkgs = unstable; boot.kernelPackages = linux_latest, currently 7.3.8).
+    # This is now a deliberate version pin, not a strncpy-bug workaround — unstable's
+    # own default nvidiaPackages.stable is already 620.85.02 (strncpy long fixed),
+    # confirmed building clean (all 5 .ko modules) against 7.3.8 before adopting.
+    # Bumped to 620.85.02; hashes read directly from nixpkgs-unstable's own
+    # pkgs/os-specific/linux/nvidia-x11/default.nix rather than re-derived by hand.
+    # Going forward: re-run this same build check each time the channel updates —
+    # if it still compiles, leave this pin alone; if not, that's the trigger to
+    # test and bump to whatever newer version does, on our own schedule rather
+    # than being forced by upstream kernel header churn.
     package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
-      version = "595.91.07";
-      sha256_64bit = "sha256-yiPIjdJLB6GRZE4eEc+3vN11NzBXSa9A+YABiwleYxM=";
-      sha256_aarch64 = "sha256-fqkN7ONFXtTeXyu2mQxorrk362Epxq3bz88hhKYQzwQ=";
-      openSha256 = "sha256-OB8Epd+qn/WywxsPiFpxEOAzlJqb6I1SyRoV3a8l71k=";
-      settingsSha256 = "sha256-QzT8Cw1luuZGP9DUje3HN/0ngiayqHURj+bqPsxlJ5w=";
-      persistencedSha256 = "sha256-3JQBaNmkwxvCXv9q8aHKas6VZM/JjLsuilC2t7ET0u0=";
+      version = "620.85.02";
+      sha256_64bit = "sha256-fk2KHmkMo9S5vVZQ0ZRQuGTvlw600Kizp038uEOV5TQ=";
+      sha256_aarch64 = "sha256-h30YwEDEoCJG7wpY3zQ9xgajWTrbn8NCvEnm/Tb4vfI=";
+      openSha256 = "sha256-pMAfJikevW482raBJdRBfqMwP9tJemA2znTVJRumPCo=";
+      settingsSha256 = "sha256-FNI2CPrH4Bwde4lHH4jiR8veuZLkz9mzJqnYfRRkMws=";
+      persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
     };
   };
   

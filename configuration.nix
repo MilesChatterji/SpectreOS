@@ -229,7 +229,14 @@ in
   # 595.91.07 mkDriver pin from the 7.2 move — re-verified it builds clean (both
   # kernel module and userspace) against 7.3.1 too, no version bump needed on the
   # driver side this time.
-  boot.kernelPackages = pkgs.linuxKernel.packages.linux_7_3;
+  # 2026-12-09: still no LTS. Moved base to nixos-unstable (see nixpkgs.pkgs above)
+  # and switched this from the named `linux_7_3` to `linux_latest`, so the kernel
+  # series rides unstable's newest point release automatically from here on —
+  # deliberate, since NVIDIA is the only thing that can break from that movement,
+  # and it's pinned independently via mkDriver below. When a real LTS kernel
+  # eventually ships, swap this back to a named pin (e.g. `linux_7_X`) — that's
+  # intended to be the ONLY change left to make at that point.
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # 2026-06-09: ALL diagnostic kernel params removed to match gen 198 (the only good gen).
   # Verified via /proc/cmdline that gen 198 boots with NO extra params — no iommu=pt,
@@ -410,6 +417,33 @@ in
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+
+  # 2026-12-09: system base switched from the `nixos` (stable 26.05) channel to
+  # `nixos-unstable`, reusing the `unstable` import already registered at root
+  # (same one `niri.nix`'s `unstable.noctalia` etc. have been pulling from all
+  # along). This makes `pkgs` resolve the same way for every module in this repo
+  # (configuration.nix, niri.nix, gpu-offload.nix, asus-dialpad.nix all share the
+  # same `pkgs` module argument) — one coherent snapshot everywhere, deliberately
+  # avoiding the "frozen kernel + rolling everything else" mismatch that caused
+  # the 2026-06 power regression (see project_kernel7_migration memory).
+  # Rationale: audited every `boot.kernelModules`/`extraModulePackages` reference
+  # in this repo first — NVIDIA (gpu-offload.nix) is the ONLY out-of-tree kernel
+  # module here; `uinput`/`i2c-dev`/`asus_nb_wmi` are all in-tree. So the kernel
+  # series itself is safe to let roll forward with unstable — nothing else is
+  # version-coupled to it. NVIDIA stays explicitly version-pinned via `mkDriver`
+  # (see gpu-offload.nix), re-verified on a deliberate schedule rather than
+  # forced by every channel update. home-manager's own channel moved to `master`
+  # the same day, for the same coherence reason, on the user-level side.
+  # 2026-12-09 (later same day): dropped the `nixpkgs.pkgs = unstable;` override
+  # that originally implemented the above. It was only a stand-in while the root
+  # `nixos` channel still pointed at stable (no interactive sudo to switch it from
+  # the agent session). Now the root `nixos` channel itself tracks nixos-unstable,
+  # so `pkgs` already resolves there — and the separate `unstable` channel turned
+  # out to sit on a different revision (27.05pre1138872 vs the nixos channel's
+  # 27.05pre1137158), so keeping the override would have mixed module code from
+  # one snapshot with packages from another. Without it, modules and packages
+  # both come from the nixos channel — one coherent snapshot, as intended.
+  # home-manager follows too, via nix.nixPath's `${pkgs.home-manager.src}` below.
 
   # Enable experimental Nix features
   # nix-command: Enables the new nix command (nix search, nix shell, etc.)
