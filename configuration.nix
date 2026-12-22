@@ -183,6 +183,8 @@ in
       ./niri.nix
       # GPU offloading configuration
       ./gpu-offload.nix
+      # Borg backups to external SSD (added 2026-12-21)
+      ./backups.nix
     ];
 
   # Bootloader.
