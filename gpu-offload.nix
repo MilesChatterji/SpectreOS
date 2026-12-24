@@ -177,14 +177,26 @@ in
     # if it still compiles, leave this pin alone; if not, that's the trigger to
     # test and bump to whatever newer version does, on our own schedule rather
     # than being forced by upstream kernel header churn.
-    package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
-      version = "620.85.02";
-      sha256_64bit = "sha256-fk2KHmkMo9S5vVZQ0ZRQuGTvlw600Kizp038uEOV5TQ=";
-      sha256_aarch64 = "sha256-h30YwEDEoCJG7wpY3zQ9xgajWTrbn8NCvEnm/Tb4vfI=";
-      openSha256 = "sha256-pMAfJikevW482raBJdRBfqMwP9tJemA2znTVJRumPCo=";
-      settingsSha256 = "sha256-FNI2CPrH4Bwde4lHH4jiR8veuZLkz9mzJqnYfRRkMws=";
-      persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
-    };
+    # 2026-12-23: 7.3 became LTS (EOL Oct 2028), and configuration.nix pins
+    # linux_7_3 again. Back to the original plan: an LTS kernel in lock step with
+    # NVIDIA's stable branch, the rest of the system on unstable. Dropped the manual
+    # mkDriver pin for nvidiaPackages.stable, which follows boot.kernelPackages.
+    # Switched only once the updated channel (27.05pre1143916) had stable at
+    # 620.85.02, the same version as the pin, so this is lateral, not a downgrade.
+    # The older channel 27.05pre1137158 only had 620.73.04.
+    # If a future stable fails to build against a 7.3.x point release, put back a
+    # mkDriver pin like the one below (hashes come from nixpkgs'
+    # pkgs/os-specific/linux/nvidia-x11/default.nix).
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    # Previous pin (2026-12-09 → 2026-12-23), kept for reference / quick fallback:
+    # package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+    #   version = "620.85.02";
+    #   sha256_64bit = "sha256-fk2KHmkMo9S5vVZQ0ZRQuGTvlw600Kizp038uEOV5TQ=";
+    #   sha256_aarch64 = "sha256-h30YwEDEoCJG7wpY3zQ9xgajWTrbn8NCvEnm/Tb4vfI=";
+    #   openSha256 = "sha256-pMAfJikevW482raBJdRBfqMwP9tJemA2znTVJRumPCo=";
+    #   settingsSha256 = "sha256-FNI2CPrH4Bwde4lHH4jiR8veuZLkz9mzJqnYfRRkMws=";
+    #   persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
+    # };
   };
   
   # Set environment variables for PRIME offloading

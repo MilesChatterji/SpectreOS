@@ -238,7 +238,14 @@ in
   # and it's pinned independently via mkDriver below. When a real LTS kernel
   # eventually ships, swap this back to a named pin (e.g. `linux_7_X`) — that's
   # intended to be the ONLY change left to make at that point.
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # 2026-12-23: 7.3 announced as LTS (kernel.org longterm table: maintainers
+  # Greg Kroah-Hartman & Sasha Levin, projected EOL Oct 2028). Pinned back to the
+  # named series as planned above. The system stays on nixos-unstable, so 7.3.x
+  # point releases still arrive with channel updates; only the series is fixed.
+  # No-op at pin time: linuxPackages_latest and linux_7_3 were both 7.3.8 on
+  # channel 27.05pre1137158. nixpkgs' default `linuxPackages` was still 6.18 then,
+  # so the named pin is required rather than the LTS alias.
+  boot.kernelPackages = pkgs.linuxKernel.packages.linux_7_3;
 
   # 2026-06-09: ALL diagnostic kernel params removed to match gen 198 (the only good gen).
   # Verified via /proc/cmdline that gen 198 boots with NO extra params — no iommu=pt,
