@@ -107,6 +107,29 @@ output "DP-11" {
     // Position will be set automatically to avoid overlap
 }
 
+// Desk layout (added 2026-12-11) — matched by make/model/serial because
+// DP-N connector names shift across MST/dock reconnects.
+//
+//    [   Samsung LS24C43x   ]
+//      [  laptop eDP-1  ][HP]
+//                        [  ]  <- HP VH240a in portrait
+//
+// Note: eDP-1 at scale 1.75 rounds to 1646x1029 logical, so the HP sits at
+// x=1784 (not 1783) to avoid a 1px overlap that triggers auto-placement.
+output "Samsung Electric Company LS24C43xG H8AK500000" {
+    position x=0 y=0
+}
+
+output "Samsung Display Corp. ATNA33AA08-0  Unknown" {
+    scale 1.75
+    position x=138 y=1080
+}
+
+output "HP Inc. HP VH240a 6CM02210CS" {
+    transform "90"
+    position x=1784 y=1080
+}
+
 /-output "eDP-1" {
     // Uncomment this line to disable this output.
     // off
