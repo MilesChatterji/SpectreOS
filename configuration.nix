@@ -263,7 +263,18 @@ in
   
   #Asus specific firmware controllers
   services.fwupd.enable = true;
-  hardware.enableAllFirmware = true;
+  # 2026-12-25: was `hardware.enableAllFirmware = true`. On channel 27.05pre1151249
+  # that broke the whole system build: enableAllFirmware adds facetimehd-calibration
+  # (MacBook webcam firmware), whose extraction depends on unar → gnustep-base, which
+  # failed to compile in that snapshot ("compiler does not implement
+  # -fconstant-string-class"). enableAllFirmware only adds 4 extras over the
+  # redistributable set: broadcom-bt, b43 (old Broadcom Wi-Fi), xone-dongle (Xbox
+  # wireless adapter), facetimehd. None of them match PX13 hardware (MediaTek
+  # mt7925e Wi-Fi/BT, AMD GPU/CPU). Everything the PX13 uses (linux-firmware:
+  # amdgpu, mediatek, AMD microcode) is in the redistributable set.
+  # NOTE for the SpectreOS base: enableAllFirmware may still be worth it there for
+  # broad store-PC hardware (Broadcom Wi-Fi), but it carries this kind of breakage.
+  hardware.enableRedistributableFirmware = true;
   
   # Power management - works with both GNOME and Niri
   # This is what GNOME's power save mode uses, so they work together
