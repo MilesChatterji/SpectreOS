@@ -411,12 +411,17 @@ window-rule {
 // on Wayland niri applies it directly since Ghostty has background-opacity set).
 // 2026-10-11: also default new Ghostty columns to 3/4 screen width (tiled, not
 // floating — stays in the normal scrolling-tiling workflow, just wider).
+// 2026-12-26: proportion 0.75 → fixed 1451 px (logical). That is the width 0.75 gave
+// on the Samsung (= 148 cols × 45 rows at the current font), and it is the same on
+// every output. Proportion made it ~126 cols on the laptop and ~83 on the HP
+// portrait, below the 134 cols the boxed fastfetch layout needs (absolute \e[134G
+// borders). The HP portrait (1080 wide) still can't fit 1451, so niri caps it there.
 window-rule {
     match app-id=r#"^com\.mitchellh\.ghostty$"#
     background-effect {
         blur true
     }
-    default-column-width { proportion 0.75; }
+    default-column-width { fixed 1451; }
 }
 
 // Noctalia v5's settings window needs to float at a fixed size rather than tile.

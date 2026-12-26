@@ -130,9 +130,11 @@
       "format": "{#yellow}├────────────────────────────────────────────────────────────────────────────────────────┤"
     },
     {
-      "type": "de",
+      "type": "command",
       "key": "{#yellow}│  Desktop Environment",
-      "format": "{pretty-name} {version}{#yellow}\u001b[134G│"
+      "keyColor": "yellow",
+      "format": "{result}{#yellow}\u001b[134G│",
+      "text": "noctalia --version | sed 's/^noctalia v/Noctalia /'"
     },
     {
       "type": "wm",
