@@ -477,6 +477,20 @@ binds {
     Ctrl+XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg mic-volume-up"; }
     Ctrl+XF86AudioLowerVolume allow-when-locked=true { spawn-sh "noctalia msg mic-volume-down"; }
 
+    // 2026-12-29: media transport. The PX13 keyboard has no media keys, so F8/F9/F10
+    // mirror the layout of the user's other machines (F8 prev, F9 play/pause, F10 next).
+    // Uses Noctalia's MPRIS control (no playerctl needed — it was never installed, so
+    // the old Alt+P → playerctl bind was dead). niri binds are global, so these F-keys
+    // are no longer delivered to apps (e.g. DaVinci's F9 insert / F10 overwrite edits).
+    // XF86Audio* binds cover external keyboards/headsets that do send media keys.
+    F8  allow-when-locked=true { spawn-sh "noctalia msg media previous"; }
+    F9  allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    F10 allow-when-locked=true { spawn-sh "noctalia msg media next"; }
+    XF86AudioPrev  allow-when-locked=true { spawn-sh "noctalia msg media previous"; }
+    XF86AudioPlay  allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    XF86AudioPause allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    XF86AudioNext  allow-when-locked=true { spawn-sh "noctalia msg media next"; }
+
     // Display brightness control (works with AMD iGPU backlight)
     XF86MonBrightnessUp allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
@@ -754,7 +768,8 @@ binds {
     // here since the trackpad/keyboard aren't in use while folded this way. Solves "search
     // another YouTube video while lying down" without flipping the screen back just to type.
     Mod+Shift+R hotkey-overlay-title="Toggle Reading/Tablet Mode" { spawn-sh "if [ -f /tmp/kbd-backlight-auto-disabled ]; then niri msg output eDP-1 transform normal; brightnessctl --class=leds --device=asus::kbd_backlight set \"$(cat /tmp/kbd-backlight-auto-disabled)\"; rm -f /tmp/kbd-backlight-auto-disabled; systemctl --user stop squeekboard; else brightnessctl --class=leds --device=asus::kbd_backlight get > /tmp/kbd-backlight-auto-disabled; niri msg output eDP-1 transform 90; brightnessctl --class=leds --device=asus::kbd_backlight set 0; systemctl --user start squeekboard; fi; noctalia msg keyboard-backlight-osd"; }
-    Alt+P { spawn "playerctl" "play-pause" ; }
+    // 2026-12-29: removed `Alt+P { spawn "playerctl" "play-pause" ; }` — playerctl was
+    // never installed, so it did nothing. Play/pause moved to F9 (see media transport).
 }
 
 include "./noctalia.kdl"
