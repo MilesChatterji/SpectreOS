@@ -1,0 +1,64 @@
+# This is the configuration file for Ghostty.
+#
+# This template file has been automatically created at the following
+# path since Ghostty couldn't find any existing config files on your system:
+#
+#   /home/miles/.config/ghostty/config
+#
+# The template does not set any default options, since Ghostty ships
+# with sensible defaults for all options. Users should only need to set
+# options that they want to change from the default.
+#
+# Run `ghostty +show-config --default --docs` to view a list of
+# all available config options and their default values.
+#
+# Additionally, each config option is also explained in detail
+# on Ghostty's website, at https://ghostty.org/docs/config.
+
+# Config syntax crash course
+# ==========================
+# # The config file consists of simple key-value pairs,
+# # separated by equals signs.
+# font-family = Iosevka
+# window-padding-x = 2
+#
+# # Spacing around the equals sign does not matter.
+# # All of these are identical:
+# key=value
+# key= value
+# key =value
+# key = value
+window-height = 45
+window-width = 148
+window-colorspace = display-p3
+# # Any line beginning with a # is a comment. It's not possible to put
+# # a comment after a config option, since it would be interpreted as a
+# # part of the value. For example, this will have a value of "#123abc":
+  background = #000000
+  background-opacity = 0.65
+  background-blur = false
+# # Empty values are used to reset config keys to default.
+# key =
+#
+# # Some config options have unique syntaxes for their value,
+# # which is explained in the docs for that config option.
+# # Just for example:
+# resize-overlay-duration = 4s 200ms
+
+# custom-shader = shaders/ghostty/cursor_sweep.glsl
+# 2026-12-30: cursor_sweep disabled. Its animation loop redraws nonstop while focused:
+# ~4 W extra on the iGPU + coil whine. Setting animation=false stops the loop but freezes the effect.
+# custom-shader-animation = false
+
+# Block cursor in Ayu amber (Noctalia mPrimary), added 2026-12-25.
+# These override the Noctalia theme's cursor colours, because config values beat theme values.
+cursor-style = block
+# 2026-12-30: steady cursor, each blink woke the GPU (audible coil whine flicks)
+cursor-style-blink = false
+cursor-color = #e6b450
+# Text under the cursor: Noctalia mOnPrimary, keeps characters readable on amber
+cursor-text = #0b0e14
+# Shell integration otherwise switches to a bar cursor at the prompt
+shell-integration-features = no-cursor
+
+theme = noctalia
