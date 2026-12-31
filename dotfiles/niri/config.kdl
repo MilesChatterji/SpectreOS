@@ -419,7 +419,7 @@ window-rule {
 window-rule {
     match app-id=r#"^com\.mitchellh\.ghostty$"#
     background-effect {
-        blur false  // 2026-12-30: was true; off to save iGPU power on battery (minor vs. the Ghostty shader loop)
+        blur true  // 2026-12-30: turned off while chasing coil whine, back on once the Ghostty shader loop was found to be the cause
     }
     default-column-width { fixed 1451; }
 }
